@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/myiqrayaan/students-api/internal/config"
+	"github.com/myiqrayaan/students-api/internal/http/handlers/student"
 )
 
 func main() {
@@ -18,9 +19,7 @@ func main() {
 
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Welcome to the golang api"))
-	})
+	router.HandleFunc("POST /", student.New())
 
 	server := http.Server{
 		Addr:    cfg.Address,
